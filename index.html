@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>maryam is my love</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: black;
+    overflow: hidden;
+}
+
+/* ---------- ENTER SCREEN ---------- */
+#enter-screen {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease;
+    z-index: 10;
+}
+
+#password-wrapper {
+    color: white;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+}
+
+#password-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 18px;
+    width: 140px;
+    text-align: center;
+    caret-color: white;
+}
+
+#error {
+    margin-top: 12px;
+    font-size: 14px;
+    opacity: 0;
+}
+
+#hint {
+    color: white;
+    font-size: 14px;
+    margin-top: 6px;
+    opacity: 0.8;
+}
+
+/* ---------- GALLERY PAGE ---------- */
+#gallery-page {
+    position: fixed;
+    inset: 0;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#gallery-page.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.gallery {
+    width: 90%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+}
+
+/* DEFAULT (MOBILE) */
+.item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(255,255,255,0.55);
+}
+
+.item span {
+    color: white;
+    font-size: 17px;
+    text-shadow: 0 0 6px rgba(255,255,255,0.35);
+}
+
+/* ---------- DESKTOP ONLY ---------- */
+@media (min-width: 900px) {
+    .item img {
+        width: 120px;
+        height: 120px;
+        box-shadow: 0 0 18px rgba(255,255,255,0.7);
+    }
+
+    .item span {
+        font-size: 20px;
+        text-shadow: 0 0 8px rgba(255,255,255,0.4);
+    }
+
+    /* Increase vertical spacing between items on desktop */
+    .gallery {
+        gap: 70px;
+    }
+}
+
+/* Memoir Button Style */
+#memoir-btn {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+
+/* ---------- DETAIL PAGE ---------- */
+#detail-page {
+    position: fixed;
+    inset: 0;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#detail-page.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+#detail-img {
+    max-width: 85%;
+    max-height: 65vh;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.7);
+}
+
+#detail-text {
+    margin-top: 22px;
+    color: white;
+    font-size: 20px;
+    text-shadow:
+        0 0 6px rgba(255,255,255,0.55),
+        0 0 14px rgba(255,255,255,0.45),
+        0 0 28px rgba(255,255,255,0.25);
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.6;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+#back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+#back-btn:hover {
+    opacity: 1;
+}
+
+/* ---------- MEMOIR PAGE ---------- */
+#memoir-page {
+    position: fixed;
+    inset: 0;
+    background: black;
+    color: white;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow-y: auto;
+    text-align: center;
+}
+
+#memoir-back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+#memoir-back-btn:hover {
+    opacity: 1;
+}
+
+#memoir-text {
+    max-width: 800px;
+    line-height: 1.6;
+    font-size: 18px;
+    text-align: justify;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<!-- ENTER SCREEN -->
+<div id="enter-screen">
+    <div id="password-wrapper">
+        [ <input id="password-input" type="password" placeholder="enter password"> ]
+    </div>
+    <div id="hint">hint: my birthday</div>
+    <div id="error">invalid password retry</div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="gallery-page">
+    <div class="gallery">
+
+        <div class="item" data-text="You are the most beautiful girl in the world, physically and spiritually, my love for you grows every single day and nothing can ever change that.">
+            <img src="img1.png">
+            <span>Affection</span>
+        </div>
+
+        <div class="item" data-text="When I think of my future, you are in every second of it, from marriage to having kids, to loving in the afterlife.">
+            <img src="img2.png">
+            <span>Fondness</span>
+        </div>
+
+        <div class="item" data-text="When we first met, I didn't know what to think of you, it only appeared to me after we started talking that I knew you were the girl for me.">
+            <img src="img3.png">
+            <span>Atachment</span>
+        </div>
+
+    </div>
+
+    <!-- MEMOIR BUTTON -->
+    <div style="display: flex; justify-content: center; margin-top: 40px;">
+        <button id="memoir-btn">[ my memoir ]</button>
+    </div>
+</div>
+
+<!-- DETAIL PAGE -->
+<div id="detail-page">
+    <div id="back-btn">← back</div>
+    <img id="detail-img">
+    <div id="detail-text"></div>
+</div>
+
+<!-- MEMOIR PAGE -->
+<div id="memoir-page">
+    <div id="memoir-back-btn">← back</div>
+    <div id="memoir-text">
+     Maryam, I love you more than words can say, every time I see you my heart feels full of happiness and peace like nothing else matters in that moment, you are the most beautiful person I have ever known and that beauty shows in your face your smile and the way you carry yourself, your smile can brighten my darkest days and instantly make everything feel okay again, I love the way you make me happy without even trying and how your presence alone makes everything feel lighter and calmer, every little thing about you is special to me from the way you talk to the way you care and the way you understand me, I want to spend my future with you building a life together and creating memories that we will always look back on, I dream about us sharing our dreams supporting each other through everything and growing together as time goes on, I want to make you happy every single day and be the reason you smile as much as you make me smile, you deserve all the love and care in the world because of the kind and beautiful person you are, I can’t even imagine my life without you in it because everything feels better with you by my side, being with you makes me a better person and pushes me to be the best version of myself, I promise to always be there for you no matter what happens and no matter how hard things get, I love you for who you are inside and out maryam and I wouldn’t change a single thing about you, you mean everything to me and my heart is yours completely, and I want to spend forever loving you and choosing you every single day.
+    </div>
+</div>
+
+<script>
+const PASSWORD = "may 9 2009";
+
+const enterScreen = document.getElementById("enter-screen");
+const galleryPage = document.getElementById("gallery-page");
+const detailPage = document.getElementById("detail-page");
+const memoirPage = document.getElementById("memoir-page");
+
+const input = document.getElementById("password-input");
+const error = document.getElementById("error");
+
+const detailImg = document.getElementById("detail-img");
+const detailText = document.getElementById("detail-text");
+const backBtn = document.getElementById("back-btn");
+
+const memoirBtn = document.getElementById("memoir-btn");
+const memoirBackBtn = document.getElementById("memoir-back-btn");
+
+// ENTER PASSWORD
+input.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+        if (input.value === PASSWORD) {
+            // Play music
+            const music = document.getElementById("bg-music");
+            music.volume = 0.5;
+            music.play().catch(e => console.log("Autoplay blocked:", e));
+
+            // Fade enter screen and show gallery
+            enterScreen.style.opacity = "0";
+            galleryPage.classList.add("show");
+            setTimeout(() => enterScreen.remove(), 1400);
+        } else {
+            error.style.opacity = "1";
+            input.value = "";
+        }
+    }
+});
+
+// DETAIL PAGE NAV
+document.querySelectorAll(".item").forEach(item => {
+    item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        galleryPage.classList.remove("show");
+        detailImg.src = img.src;
+        detailText.textContent = item.dataset.text;
+        setTimeout(() => detailPage.classList.add("show"), 600);
+    });
+});
+
+backBtn.addEventListener("click", () => {
+    detailPage.classList.remove("show");
+    setTimeout(() => galleryPage.classList.add("show"), 300);
+});
+
+// MEMOIR PAGE NAV
+memoirBtn.addEventListener("click", () => {
+    galleryPage.classList.remove("show");
+    setTimeout(() => {
+        memoirPage.style.opacity = "1";
+        memoirPage.style.pointerEvents = "all";
+    }, 300);
+});
+
+memoirBackBtn.addEventListener("click", () => {
+    memoirPage.style.opacity = "0";
+    memoirPage.style.pointerEvents = "none";
+    setTimeout(() => galleryPage.classList.add("show"), 300);
+});
+</script>
+
+<audio id="bg-music" src="hi.mp3" preload="auto"></audio>
+
+</body>
+</html>
