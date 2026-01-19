@@ -208,20 +208,22 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 40px;
-    overflow-y: auto;
+    justify-content: flex-start; /* Start at top */
+    padding: 60px 20px 40px 20px; /* Top padding for back button */
+    overflow-y: auto; /* Enable scrolling on mobile */
     text-align: center;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
 }
 
 #memoir-back-btn {
-    position: absolute;
+    position: sticky; /* Stays at top when scrolling */
     top: 20px;
     left: 20px;
     color: white;
-    font-size: 14px;
+    font-size: 16px; /* bigger for mobile */
     cursor: pointer;
     opacity: 0.8;
+    z-index: 10;
 }
 
 #memoir-back-btn:hover {
@@ -234,6 +236,7 @@ body {
     font-size: 18px;
     text-align: justify;
     white-space: pre-wrap;
+    margin-top: 20px; /* spacing below back button */
 }
 </style>
 </head>
@@ -244,7 +247,7 @@ body {
     <div id="password-wrapper">
         [ <input id="password-input" type="password" placeholder="enter password"> ]
     </div>
-    <div id="hint">hint: my birthday</div>
+    <div id="hint">hint: our son</div>
     <div id="error">invalid password retry</div>
 </div>
 
@@ -264,7 +267,7 @@ body {
 
         <div class="item" data-text="When we first met, I didn't know what to think of you, it only appeared to me after we started talking that I knew you were the girl for me.">
             <img src="img3.png">
-            <span>Atachment</span>
+            <span>Attachment</span>
         </div>
 
     </div>
@@ -291,7 +294,7 @@ body {
 </div>
 
 <script>
-const PASSWORD = "may 9 2009";
+const PASSWORD = "stripey";
 
 const enterScreen = document.getElementById("enter-screen");
 const galleryPage = document.getElementById("gallery-page");
@@ -350,6 +353,7 @@ memoirBtn.addEventListener("click", () => {
     setTimeout(() => {
         memoirPage.style.opacity = "1";
         memoirPage.style.pointerEvents = "all";
+        memoirPage.scrollTop = 0; // start at top
     }, 300);
 });
 
