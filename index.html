@@ -123,7 +123,6 @@ body {
         text-shadow: 0 0 8px rgba(255,255,255,0.4);
     }
 
-    /* Increase vertical spacing between items on desktop */
     .gallery {
         gap: 70px;
     }
@@ -208,22 +207,21 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start; /* Start at top */
-    padding: 60px 20px 40px 20px; /* Top padding for back button */
-    overflow-y: auto; /* Enable scrolling on mobile */
+    justify-content: flex-start; /* start at top */
+    padding: 60px 20px 40px 20px; /* top padding for back button */
+    overflow-y: auto;
     text-align: center;
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    -webkit-overflow-scrolling: touch;
 }
 
 #memoir-back-btn {
-    position: sticky; /* Stays at top when scrolling */
-    top: 20px;
-    left: 20px;
+    position: relative; /* scrolls away with content */
+    align-self: flex-start;
+    margin-bottom: 20px;
     color: white;
-    font-size: 16px; /* bigger for mobile */
+    font-size: 16px;
     cursor: pointer;
     opacity: 0.8;
-    z-index: 10;
 }
 
 #memoir-back-btn:hover {
@@ -236,7 +234,6 @@ body {
     font-size: 18px;
     text-align: justify;
     white-space: pre-wrap;
-    margin-top: 20px; /* spacing below back button */
 }
 </style>
 </head>
@@ -247,7 +244,7 @@ body {
     <div id="password-wrapper">
         [ <input id="password-input" type="password" placeholder="enter password"> ]
     </div>
-    <div id="hint">hint: our son</div>
+    <div id="hint">hint: our sons name</div>
     <div id="error">invalid password retry</div>
 </div>
 
@@ -315,12 +312,9 @@ const memoirBackBtn = document.getElementById("memoir-back-btn");
 input.addEventListener("keydown", e => {
     if (e.key === "Enter") {
         if (input.value === PASSWORD) {
-            // Play music
             const music = document.getElementById("bg-music");
             music.volume = 0.5;
             music.play().catch(e => console.log("Autoplay blocked:", e));
-
-            // Fade enter screen and show gallery
             enterScreen.style.opacity = "0";
             galleryPage.classList.add("show");
             setTimeout(() => enterScreen.remove(), 1400);
